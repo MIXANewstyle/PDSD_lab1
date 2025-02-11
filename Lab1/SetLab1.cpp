@@ -40,12 +40,12 @@ string printSet(Node* firstElem, string separator) {
 bool isInSet(Node* firstElem, int valueOfElem)
 {
 	Node* current = firstElem;
-
+	//проверка на пустое множество
 	do
 	{
 		if (valueOfElem != current->val)
 		{
-			current = firstElem->next;
+			current = current->next;
 		}
 		else { return true; }
 
@@ -58,15 +58,31 @@ int getPowerOfSet(Node* firstElem)
 {
 	int value = 0;
 	Node* current = firstElem;
-
+	//проверка на пустое множество
 	do
 	{
 		value++;
-		current = firstElem->next;
+		current = current->next;
 
 	} while (current != nullptr);
 
 	return value;
 }
 
+int getRandomInt(int minValue, int maxValue) {
+	return minValue + rand() % (maxValue - minValue + 1);
+}
 
+Node* deleteSet(Node* firstElem)
+{
+	int count = getPowerOfSet(firstElem);
+	Node* current = firstElem;
+
+	while (current != nullptr) {
+		Node* next = current->next; 
+		delete current;             
+		current = next;            
+	}
+
+	return nullptr;
+}

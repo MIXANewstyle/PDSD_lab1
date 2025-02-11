@@ -56,7 +56,9 @@ string printSet(Node *firstElem, string separator)
 bool isInSet(Node* firstElem, int valueOfElem)
 {
 	Node* current = firstElem;
-	//проверка на пустое множество
+
+	if (isEmpty(firstElem)) { return false; }
+
 	do
 	{
 		if (valueOfElem != current->val)
@@ -74,7 +76,9 @@ int getPowerOfSet(Node* firstElem)
 {
 	int value = 0;
 	Node* current = firstElem;
-	//проверка на пустое множество
+	
+	if (isEmpty(firstElem)) { return 0; }
+
 	do
 	{
 		value++;

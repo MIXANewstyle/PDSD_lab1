@@ -53,7 +53,34 @@ string printSet(Node *firstElem, string separator)
 	return result;
 }
 
-int getRandomInt(int minValue, int maxValue)
+bool isInSet(Node* firstElem, int valueOfElem)
 {
-	return minValue + rand() % (maxValue - minValue + 1);
+	Node* current = firstElem;
+
+	do
+	{
+		if (valueOfElem != current->val)
+		{
+			current = firstElem->next;
+		}
+		else { return true; }
+
+	} while (current != nullptr);
+
+	return false;
+}
+
+int getPowerOfSet(Node* firstElem)
+{
+	int value = 0;
+	Node* current = firstElem;
+
+	do
+	{
+		value++;
+		current = firstElem->next;
+
+	} while (current != nullptr);
+
+	return value;
 }

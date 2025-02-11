@@ -1,10 +1,45 @@
 #include "Lab_1_header.h"
 
-#include <iostream>
-
 using namespace std;
 
+Node* addToBegin(Node* firstElem, int valueOfElem) {
+	Node* a = firstElem;
+	Node* newElem = new Node(valueOfElem);
+	newElem->next = a;
+	return newElem;
+}
 
+Node* createNewSet(int countOfElements, int minValue, int maxValue) {
+	
+	Node* head = new Node(getRandomInt(minValue, maxValue));
+	Node* current = head;
+
+	for (int i = 1; i < countOfElements; i++) {
+		current->next = new Node(getRandomInt(minValue, maxValue));
+		current = current->next;
+
+	}
+
+	return head;
+}
+
+string printSet(Node* firstElem, string separator) {
+	stringstream streamStr;
+	Node* current = firstElem;
+
+	while (current != nullptr) {
+		streamStr << current->val;
+		streamStr << separator;
+		current = current->next;
+	}
+	string result = streamStr.str();
+	result.pop_back();
+	return result;
+}
+
+int getRandomInt(int minValue, int maxValue){
+	return minValue + rand() % (maxValue - minValue + 1);
+}
 
 
 

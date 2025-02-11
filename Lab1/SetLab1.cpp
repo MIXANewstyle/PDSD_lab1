@@ -2,13 +2,13 @@
 
 Node *createEmptySet()
 {
-	Node *elem = NULL;
+	Node *elem = nullptr;
 	return elem;
 }
 
 bool isEmpty(Node *elem)
 {
-	if (elem == NULL)
+	if (elem == nullptr)
 	{
 		return true;
 	}
@@ -39,18 +39,22 @@ Node *createNewSet(int countOfElements, int minValue, int maxValue)
 
 string printSet(Node *firstElem, string separator)
 {
-	stringstream streamStr;
-	Node *current = firstElem;
+	if (!isEmpty(firstElem)) {
+		stringstream streamStr;
+		Node* current = firstElem;
 
-	while (current != nullptr)
-	{
-		streamStr << current->val;
-		streamStr << separator;
-		current = current->next;
+		while (current != nullptr)
+		{
+			streamStr << current->val;
+			streamStr << separator;
+			current = current->next;
+		}
+		string result = streamStr.str();
+		result.pop_back();
+		return result;
 	}
-	string result = streamStr.str();
-	result.pop_back();
-	return result;
+	return "Множество пустое!";
+	
 }
 
 bool isInSet(Node* firstElem, int valueOfElem)

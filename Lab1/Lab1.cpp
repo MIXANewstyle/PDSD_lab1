@@ -6,8 +6,9 @@
 
 int main()
 {
-    Node* n = new Node(1);
-    isInSet(n, 1);
-    std::cout << "Hello World!\n ";
+    Node* head = createNewSet(10, 10, 90);
+    string result = printSet(head, ".");
+    cout << result << endl;
+
 }
 

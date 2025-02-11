@@ -2,7 +2,11 @@
 
 #pragma once
 
+
+#include <string>
+#include <sstream>
 #include <iostream>
+
 
 using namespace std;
 
@@ -18,7 +22,7 @@ bool isEmpty(Node* elem);
 
 bool isInSet(Node* firstElem, int valueOfElem);
 
-Node* addToBegin(Node* firstElem, int valueOfElem);
+Node *addToBegin(Node* , int );
 
 Node *createNewSet(int countOfElements, int minValue, int maxValue);
 
@@ -27,3 +31,5 @@ int getPowerOfSet(Node* firstElem);
 string printSet(Node* firstElem, string separator);
 
 Node* deleteSet(Node* firstElem);
+
+int getRandomInt(int minValue, int maxValue);

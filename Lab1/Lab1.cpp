@@ -2,9 +2,12 @@
 //
 
 #include <iostream>
+#include "Lab_1_header.h"
 
 int main()
 {
-    std::cout << "Hello World!\n";
+    Node* n = new Node(1);
+    isInSet(n, 1);
+    std::cout << "Hello World!\n ";
 }
 

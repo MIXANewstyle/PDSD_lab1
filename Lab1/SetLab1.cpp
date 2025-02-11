@@ -17,10 +17,15 @@ bool isEmpty(Node *elem)
 
 Node *addToBegin(Node *firstElem, int valueOfElem)
 {
-	Node *a = firstElem;
-	Node *newElem = new Node(valueOfElem);
-	newElem->next = a;
-	return newElem;
+	if (isInSet(firstElem, valueOfElem)) {
+		return 0;
+	}
+	else {
+		Node* a = firstElem;
+		Node* newElem = new Node(valueOfElem);
+		newElem->next = a;
+		return newElem;
+	}
 }
 
 Node *createNewSet(int countOfElements, int minValue, int maxValue)

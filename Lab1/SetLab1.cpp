@@ -86,7 +86,7 @@ int getPowerOfSet(Node* firstElem)
 	int value = 0;
 	Node* current = firstElem;
 	
-	if (isEmpty(firstElem)) { return 0; }
+	if (isEmpty(firstElem)) { return value; }
 
 	do
 	{

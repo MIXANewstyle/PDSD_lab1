@@ -1,48 +1,40 @@
 #include "Lab_1_header.h"
 
-Node *createEmptySet()
+Node* createEmptySet()
 {
-	Node *elem = nullptr;
-	return elem;
+	return nullptr;
 }
 
-bool isEmpty(Node *elem)
+bool isEmpty(Node* elem)
 {
-	if (elem == nullptr)
-	{
-		return true;
-	}
-	return false;
+	return elem == nullptr;
 }
 
-Node *addToBegin(Node *firstElem, int valueOfElem)
+Node* addToBegin(Node* firstElem, int valueOfElem)
 {
 	if (isInSet(firstElem, valueOfElem)) {
 		return 0;
 	}
-	else {
-		Node* a = firstElem;
-		Node* newElem = new Node(valueOfElem);
-		newElem->next = a;
-		return newElem;
-	}
+	Node* a = firstElem;
+	Node* newElem = new Node(valueOfElem);
+	newElem->next = a;
+	return newElem;
 }
 
-Node *createNewSet(int countOfElements, int minValue, int maxValue)
+Node* createNewSet(int countOfElements, int minValue, int maxValue)
 {
-	Node *head = new Node(getRandomInt(minValue, maxValue));
-	Node *current = head;
+	Node* head = new Node(getRandomInt(minValue, maxValue));
+
 
 	for (int i = 1; i < countOfElements; i++)
 	{
-		current->next = new Node(getRandomInt(minValue, maxValue));
-		current = current->next;
+		head = addToBegin(head, getRandomInt(minValue, maxValue));
 	}
 
 	return head;
 }
 
-string printSet(Node *firstElem, string separator)
+string printSet(Node* firstElem, string separator)
 {
 	if (!isEmpty(firstElem)) {
 		stringstream streamStr;
@@ -59,7 +51,7 @@ string printSet(Node *firstElem, string separator)
 		return result;
 	}
 	return "Множество пустое!";
-	
+
 }
 
 bool isInSet(Node* firstElem, int valueOfElem)
@@ -108,9 +100,9 @@ Node* deleteSet(Node* firstElem)
 	Node* current = firstElem;
 
 	while (current != nullptr) {
-		Node* next = current->next; 
-		delete current;             
-		current = next;            
+		Node* next = current->next;
+		delete current;
+		current = next;
 	}
 
 	return nullptr;

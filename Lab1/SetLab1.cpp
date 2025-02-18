@@ -1,15 +1,18 @@
 #include "Lab_1_header.h"
 
+//F1
 Node* createEmptySet()
 {
 	return nullptr;
 }
 
+//F2
 bool isEmpty(Node* elem)
 {
 	return elem == nullptr;
 }
 
+//F3
 Node* addToBegin(Node* firstElem, int valueOfElem)
 {
 	if (isInSet(firstElem, valueOfElem)) {
@@ -21,6 +24,7 @@ Node* addToBegin(Node* firstElem, int valueOfElem)
 	return newElem;
 }
 
+//F4
 Node* createNewSet(int countOfElements, int minValue, int maxValue)
 {
 	Node* head = new Node(getRandomInt(minValue, maxValue));
@@ -34,6 +38,7 @@ Node* createNewSet(int countOfElements, int minValue, int maxValue)
 	return head;
 }
 
+//F5
 string printSet(Node* firstElem, string separator)
 {
 	if (!isEmpty(firstElem)) {
@@ -54,6 +59,7 @@ string printSet(Node* firstElem, string separator)
 
 }
 
+//F6
 bool isInSet(Node* firstElem, int valueOfElem)
 {
 	Node* current = firstElem;
@@ -73,6 +79,7 @@ bool isInSet(Node* firstElem, int valueOfElem)
 	return false;
 }
 
+//F7
 int getPowerOfSet(Node* firstElem)
 {
 	int value = 0;
@@ -90,10 +97,16 @@ int getPowerOfSet(Node* firstElem)
 	return value;
 }
 
+
 int getRandomInt(int minValue, int maxValue) {
-	return minValue + rand() % (maxValue - minValue + 1);
+	std::random_device rd;  // Источник случайных чисел (аппаратный)
+	std::mt19937 gen(rd());  // Генератор случайных чисел (Mersenne Twister)
+	std::uniform_int_distribution<> dist(minValue, maxValue);  // Распределение от 10 до 20
+	int randomValue = dist(gen);
+	return randomValue;
 }
 
+//F8
 Node* deleteSet(Node* firstElem)
 {
 	int count = getPowerOfSet(firstElem);
@@ -106,4 +119,30 @@ Node* deleteSet(Node* firstElem)
 	}
 
 	return nullptr;
+}
+
+
+//F9
+bool isUnderSet(Node* underSet, Node* set)
+{
+	if (isEmpty(underSet)) return true;
+	if (underSet == set) return true;
+	
+	Node* currentUnder = underSet;
+	do 
+	{
+		if (isInSet(set, currentUnder->val)) {
+			currentUnder = currentUnder->next;
+		}
+		else return false;
+		
+	} while (currentUnder->next != nullptr);
+
+	return true;
+}
+
+//F10
+bool isEqualitySets(Node* firstElemA, Node* firstElemB) 
+{
+	return isUnderSet(firstElemA, firstElemB) && isUnderSet(firstElemB, firstElemA);
 }

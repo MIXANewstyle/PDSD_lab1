@@ -6,14 +6,17 @@
 int main()
 {
     setlocale(LC_ALL, "Russian");
-    Node* A = createNewSet(7, 1, 100);
-    cout << "Создано множество А -> " << printSet(A, "|") << endl;
-    cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
-    cout << "Вывод множества А -> " << printSet(A, "|") << endl;
-    A = deleteSet(A);
-    cout << "Удаление множества А " << endl;
-    cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
-    cout << "Вывод множества А -> " << printSet(A, "|") << endl;
+    Node* A = createEmptySet();
+    A = addToBegin(A, 15);
+    A = addToBegin(A, 20);
+
+    Node* B = createEmptySet();
+    B = addToBegin(B, 15);
+    B = addToBegin(B, 20);
+    cout << printSet(A, " ") << endl;
+    cout << printSet(B, " ") << endl;
+
+    cout << isEqualitySets(B, A);
 
 }
 

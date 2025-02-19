@@ -5,6 +5,7 @@
 #include <string>
 #include <sstream>
 #include <iostream>
+#include <random>
 
 using namespace std;
 
@@ -30,5 +31,17 @@ int getPowerOfSet(Node *firstElem);
 string printSet(Node *firstElem, string separator);
 
 Node *deleteSet(Node *firstElem);
+
+bool isUnderSet(Node* underSet, Node* set);
+
+bool isEqualitySets(Node* firstElemA, Node* firstElemB);
+
+Node* combiningTwoSets(Node* firstElemA, Node* firstElemB);
+
+Node* intersectionTwoSets(Node* firstElemA, Node* firstElemB);
+
+Node* differenceTwoSets(Node* firstElemA, Node* firstElemB);
+
+Node* symmetricalDifferenceTwoSets(Node* firstElemA, Node* firstElemB);
 
 int getRandomInt(int minValue, int maxValue);

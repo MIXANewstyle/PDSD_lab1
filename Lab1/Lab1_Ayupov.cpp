@@ -6,7 +6,8 @@
 int main()
 {
     setlocale(LC_ALL, "Russian");
-    Node* A = createNewSet(7, 1, 100);
+    int size = getRandomInt(6, 9);
+    Node* A = createNewSet(size, 1, 100);
     cout << "Создано множество А -> " << printSet(A, "|") << endl;
     cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
     cout << "Вывод множества А -> " << printSet(A, "|") << endl;

@@ -1,0 +1,18 @@
+﻿#include <iostream>
+#include "Lab_1_header_Ayupov.h"
+
+
+
+int main()
+{
+    setlocale(LC_ALL, "Russian");
+    Node* A = createNewSet(7, 1, 100);
+    cout << "Создано множество А -> " << printSet(A, "|") << endl;
+    cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
+    cout << "Вывод множества А -> " << printSet(A, "|") << endl;
+    A = deleteSet(A);
+    cout << "Удаление множества А " << endl;
+    cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
+    cout << "Вывод множества А -> " << printSet(A, "|") << endl;
+}
+

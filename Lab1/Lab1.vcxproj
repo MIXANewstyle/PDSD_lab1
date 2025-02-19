@@ -127,11 +127,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="SetLab1.cpp" />
-    <ClCompile Include="Lab1.cpp" />
+    <ClCompile Include="SetLab1_Ayupov.cpp" />
+    <ClCompile Include="Lab1_Ayupov.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Lab_1_header.h" />
+    <ClInclude Include="Lab_1_header_Ayupov.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

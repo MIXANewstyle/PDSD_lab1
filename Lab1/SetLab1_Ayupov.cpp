@@ -1,4 +1,4 @@
-#include "Lab_1_header_Ayupov.h"
+п»ї#include "Lab_1_header_Ayupov.h"
 
 //F1
 Node* createEmptySet()
@@ -59,7 +59,7 @@ string printSet(Node* firstElem, string separator)
 		result.pop_back();
 		return result;
 	}
-	return "Множество пустое!";
+	return "РњРЅРѕР¶РµСЃС‚РІРѕ РїСѓСЃС‚РѕРµ!";
 }
 
 //F6
@@ -102,9 +102,9 @@ int getPowerOfSet(Node* firstElem)
 
 
 int getRandomInt(int minValue, int maxValue) {
-	random_device rd;  // Источник случайных чисел (аппаратный)
-	mt19937 gen(rd());  // Генератор случайных чисел (Mersenne Twister)
-	uniform_int_distribution<> dist(minValue, maxValue);  // Распределение от 10 до 20
+	random_device rd;  // РСЃС‚РѕС‡РЅРёРє СЃР»СѓС‡Р°Р№РЅС‹С… С‡РёСЃРµР» (Р°РїРїР°СЂР°С‚РЅС‹Р№)
+	mt19937 gen(rd());  // Р“РµРЅРµСЂР°С‚РѕСЂ СЃР»СѓС‡Р°Р№РЅС‹С… С‡РёСЃРµР» (Mersenne Twister)
+	uniform_int_distribution<> dist(minValue, maxValue);  // Р Р°СЃРїСЂРµРґРµР»РµРЅРёРµ РѕС‚ 10 РґРѕ 20
 	int randomValue = dist(gen);
 	return randomValue;
 }
@@ -153,7 +153,7 @@ bool isEqualitySets(Node* firstElemA, Node* firstElemB)
 //F11
 Node* combiningTwoSets(Node* firstElemA, Node* firstElemB)
 {
-	Node* result = nullptr; // Указатель на результирующий список
+	Node* result = nullptr; // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РёР№ СЃРїРёСЃРѕРє
 
 	if (!isEmpty(firstElemA))
 	{
@@ -179,20 +179,20 @@ Node* combiningTwoSets(Node* firstElemA, Node* firstElemB)
 //F12
 Node* intersectionTwoSets(Node* firstElemA, Node* firstElemB)
 {
-	unordered_set<int> elements; // Хэш-таблица для хранения элементов множества A
-	Node* result = nullptr;      // Указатель на начало результирующего списка
-	Node* tail = nullptr;        // Указатель на конец результирующего списка
+	unordered_set<int> elements; // РҐСЌС€-С‚Р°Р±Р»РёС†Р° РґР»СЏ С…СЂР°РЅРµРЅРёСЏ СЌР»РµРјРµРЅС‚РѕРІ РјРЅРѕР¶РµСЃС‚РІР° A
+	Node* result = nullptr;      // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РЅР°С‡Р°Р»Рѕ СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РµРіРѕ СЃРїРёСЃРєР°
+	Node* tail = nullptr;        // РЈРєР°Р·Р°С‚РµР»СЊ РЅР° РєРѕРЅРµС† СЂРµР·СѓР»СЊС‚РёСЂСѓСЋС‰РµРіРѕ СЃРїРёСЃРєР°
 
-	// Добавляем все элементы множества A в хэш-таблицу
+	// Р”РѕР±Р°РІР»СЏРµРј РІСЃРµ СЌР»РµРјРµРЅС‚С‹ РјРЅРѕР¶РµСЃС‚РІР° A РІ С…СЌС€-С‚Р°Р±Р»РёС†Сѓ
 	while (firstElemA) {
 		elements.insert(firstElemA->val);
 		firstElemA = firstElemA->next;
 	}
 
-	// Проверяем элементы множества B на наличие в хэш-таблице
+	// РџСЂРѕРІРµСЂСЏРµРј СЌР»РµРјРµРЅС‚С‹ РјРЅРѕР¶РµСЃС‚РІР° B РЅР° РЅР°Р»РёС‡РёРµ РІ С…СЌС€-С‚Р°Р±Р»РёС†Рµ
 	while (firstElemB) {
 		if (elements.find(firstElemB->val) != elements.end()) {
-			// Элемент найден в множестве A, добавляем его в результат
+			// Р­Р»РµРјРµРЅС‚ РЅР°Р№РґРµРЅ РІ РјРЅРѕР¶РµСЃС‚РІРµ A, РґРѕР±Р°РІР»СЏРµРј РµРіРѕ РІ СЂРµР·СѓР»СЊС‚Р°С‚
 			if (!result) {
 				result = tail = new Node(firstElemB->val);
 			}
@@ -200,7 +200,7 @@ Node* intersectionTwoSets(Node* firstElemA, Node* firstElemB)
 				tail->next = new Node(firstElemB->val);
 				tail = tail->next;
 			}
-			// Удаляем элемент из хэш-таблицы, чтобы избежать дубликатов
+			// РЈРґР°Р»СЏРµРј СЌР»РµРјРµРЅС‚ РёР· С…СЌС€-С‚Р°Р±Р»РёС†С‹, С‡С‚РѕР±С‹ РёР·Р±РµР¶Р°С‚СЊ РґСѓР±Р»РёРєР°С‚РѕРІ
 			elements.erase(firstElemB->val);
 		}
 		firstElemB = firstElemB->next;
@@ -222,6 +222,20 @@ Node* differenceTwoSets(Node* firstElemA, Node* firstElemB)
 		}
 		current = current->next;
 	}
+
+	return result;
+}
+
+//F14
+Node* symmetricalDifferenceTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	Node* unionSet = combiningTwoSets(firstElemA, firstElemB);
+
+	// Р’С‹С‡РёСЃР»СЏРµРј РїРµСЂРµСЃРµС‡РµРЅРёРµ A Рё B
+	Node* intersectionSet = intersectionTwoSets(firstElemA, firstElemB);
+
+	// Р’С‹С‡РёСЃР»СЏРµРј СЂР°Р·РЅРѕСЃС‚СЊ (A в€Є B) \ (A в€© B)
+	Node* result = differenceTwoSets(unionSet, intersectionSet);
 
 	return result;
 }

@@ -16,27 +16,22 @@ int main()
     cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
     cout << "Вывод множества А -> " << printSet(A, "|") << endl;
 
-    /*Node* setA = nullptr;
-    setA = addToBegin(setA, 20);
-    setA = addToBegin(setA, 16);
-    setA = addToBegin(setA, 12);
-    setA = addToBegin(setA, 8);
-    setA = addToBegin(setA, 4);
-    Node* setB = nullptr;
-    setB = addToBegin(setB, 24);
-    setB = addToBegin(setB, 16);
-    setB = addToBegin(setB, 8);
-
-    Node* result = differenceTwoSets(setA, setB);
-    Node* result = differenceTwoSets(setB, setA);
-    std::cout << "Разность A \\ B: " + printSet(result, "|");
-    std::cout << "Разность B \\ A: " + printSet(result, "|");*/
     //cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
     //cout << "Вывод множества А -> " << printSet(A, "|") << endl;
     //A = deleteSet(A);
     //cout << "Удаление множества А " << endl;
     //cout << "Мощность множества A -> " << getPowerOfSet(A) << endl;
     //cout << "Вывод множества А -> " << printSet(A, "|") << endl;
+
+    Node* setA = createNewSet(size, 1, 100);
+    cout << "Создано множество setA -> " << printSet(setA, "|") << endl;
+    Node* setB = createNewSet(size, 1, 100);
+    cout << "Создано множество setB -> " << printSet(setB, "|") << endl;
+
+    Node* resultSetA = differenceTwoSets(setA, setB);
+    Node* resultSetB = differenceTwoSets(setB, setA);
+    cout << "Разность setA \\ setB: " << printSet(resultSetA, "|") << endl;
+    cout << "Разность setB \\ setA: " << printSet(resultSetB, "|") << endl;
 
     Node* B = createNewSet(size, 1, 100);
     cout << "Создано множество B -> " << printSet(B, "|") << endl;
@@ -46,6 +41,13 @@ int main()
     Node* D = intersectionTwoSets(A, B);
     cout << "Вывод множества D -> " << printSet(D, "|") << endl;
 
+    Node* setG = createNewSet(size, 1, 100);
+    cout << "Создано множество setG -> " << printSet(setG, "|") << endl;
+    Node* setJ = createNewSet(size, 1, 100);
+    cout << "Создано множество setJ -> " << printSet(setJ, "|") << endl;
 
+    Node* resultSymmetrical = symmetricalDifferenceTwoSets(setG, setJ);
+
+    std::cout << "Симметричная разность setG и setJ: " << printSet(resultSymmetrical, "|") << endl;
 }
 

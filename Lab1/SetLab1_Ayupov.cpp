@@ -150,3 +150,20 @@ bool isEqualitySets(Node* firstElemA, Node* firstElemB)
 {
 	return isUnderSet(firstElemA, firstElemB) && isUnderSet(firstElemB, firstElemA);
 }
+
+//F13
+Node* differenceTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	Node* result = nullptr;
+
+	Node* current = firstElemA;
+	while (current != nullptr) {
+
+		if (!isInSet(firstElemB, current->val)) {
+			result = addToBegin(result, current->val);
+		}
+		current = current->next;
+	}
+
+	return result;
+}

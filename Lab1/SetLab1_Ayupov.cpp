@@ -60,7 +60,6 @@ string printSet(Node* firstElem, string separator)
 		return result;
 	}
 	return "Множество пустое!";
-
 }
 
 //F6
@@ -149,4 +148,63 @@ bool isUnderSet(Node* underSet, Node* set)
 bool isEqualitySets(Node* firstElemA, Node* firstElemB) 
 {
 	return isUnderSet(firstElemA, firstElemB) && isUnderSet(firstElemB, firstElemA);
+}
+
+//F11
+Node* combiningTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	Node* result = nullptr; // Указатель на результирующий список
+
+	if (!isEmpty(firstElemA))
+	{
+		while (firstElemA)
+		{
+			result = addToBegin(result, firstElemA->val);
+			firstElemA = firstElemA->next;
+		}
+	}
+
+	if (!isEmpty(firstElemB))
+	{
+		while (firstElemB)
+		{
+			result = addToBegin(result, firstElemB->val);
+			firstElemB = firstElemB->next;
+		}
+	}
+
+	return result;
+}
+
+//F12
+Node* intersectionTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	unordered_set<int> elements; // Хэш-таблица для хранения элементов множества A
+	Node* result = nullptr;      // Указатель на начало результирующего списка
+	Node* tail = nullptr;        // Указатель на конец результирующего списка
+
+	// Добавляем все элементы множества A в хэш-таблицу
+	while (firstElemA) {
+		elements.insert(firstElemA->val);
+		firstElemA = firstElemA->next;
+	}
+
+	// Проверяем элементы множества B на наличие в хэш-таблице
+	while (firstElemB) {
+		if (elements.find(firstElemB->val) != elements.end()) {
+			// Элемент найден в множестве A, добавляем его в результат
+			if (!result) {
+				result = tail = new Node(firstElemB->val);
+			}
+			else {
+				tail->next = new Node(firstElemB->val);
+				tail = tail->next;
+			}
+			// Удаляем элемент из хэш-таблицы, чтобы избежать дубликатов
+			elements.erase(firstElemB->val);
+		}
+		firstElemB = firstElemB->next;
+	}
+
+	return result;
 }

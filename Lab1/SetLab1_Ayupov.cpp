@@ -1,4 +1,4 @@
-#include "Lab_1_header_Ayupov.h"
+﻿#include "Lab_1_header_Ayupov.h"
 
 //F1
 Node* createEmptySet()
@@ -59,8 +59,7 @@ string printSet(Node* firstElem, string separator)
 		result.pop_back();
 		return result;
 	}
-	return "��������� ������!";
-
+	return "Множество пустое!";
 }
 
 //F6
@@ -103,9 +102,9 @@ int getPowerOfSet(Node* firstElem)
 
 
 int getRandomInt(int minValue, int maxValue) {
-	random_device rd;  // �������� ��������� ����� (����������)
-	mt19937 gen(rd());  // ��������� ��������� ����� (Mersenne Twister)
-	uniform_int_distribution<> dist(minValue, maxValue);  // ������������� �� 10 �� 20
+	random_device rd;  // Источник случайных чисел (аппаратный)
+	mt19937 gen(rd());  // Генератор случайных чисел (Mersenne Twister)
+	uniform_int_distribution<> dist(minValue, maxValue);  // Распределение от 10 до 20
 	int randomValue = dist(gen);
 	return randomValue;
 }
@@ -149,4 +148,94 @@ bool isUnderSet(Node* underSet, Node* set)
 bool isEqualitySets(Node* firstElemA, Node* firstElemB) 
 {
 	return isUnderSet(firstElemA, firstElemB) && isUnderSet(firstElemB, firstElemA);
+}
+
+//F11
+Node* combiningTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	Node* result = nullptr; // Указатель на результирующий список
+
+	if (!isEmpty(firstElemA))
+	{
+		while (firstElemA)
+		{
+			result = addToBegin(result, firstElemA->val);
+			firstElemA = firstElemA->next;
+		}
+	}
+
+	if (!isEmpty(firstElemB))
+	{
+		while (firstElemB)
+		{
+			result = addToBegin(result, firstElemB->val);
+			firstElemB = firstElemB->next;
+		}
+	}
+
+	return result;
+}
+
+//F12
+Node* intersectionTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	unordered_set<int> elements; // Хэш-таблица для хранения элементов множества A
+	Node* result = nullptr;      // Указатель на начало результирующего списка
+	Node* tail = nullptr;        // Указатель на конец результирующего списка
+
+	// Добавляем все элементы множества A в хэш-таблицу
+	while (firstElemA) {
+		elements.insert(firstElemA->val);
+		firstElemA = firstElemA->next;
+	}
+
+	// Проверяем элементы множества B на наличие в хэш-таблице
+	while (firstElemB) {
+		if (elements.find(firstElemB->val) != elements.end()) {
+			// Элемент найден в множестве A, добавляем его в результат
+			if (!result) {
+				result = tail = new Node(firstElemB->val);
+			}
+			else {
+				tail->next = new Node(firstElemB->val);
+				tail = tail->next;
+			}
+			// Удаляем элемент из хэш-таблицы, чтобы избежать дубликатов
+			elements.erase(firstElemB->val);
+		}
+		firstElemB = firstElemB->next;
+	}
+
+	return result;
+}
+
+//F13
+Node* differenceTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	Node* result = nullptr;
+
+	Node* current = firstElemA;
+	while (current != nullptr) {
+
+		if (!isInSet(firstElemB, current->val)) {
+			result = addToBegin(result, current->val);
+		}
+		current = current->next;
+	}
+
+	return result;
+}
+
+//F14
+Node* symmetricalDifferenceTwoSets(Node* firstElemA, Node* firstElemB)
+{
+	Node* unionSet = combiningTwoSets(firstElemA, firstElemB);
+
+	// Вычисляем пересечение A и B
+	Node* intersectionSet = intersectionTwoSets(firstElemA, firstElemB);
+
+	// Вычисляем разность (A ∪ B) \ (A ∩ B)
+	Node* result = differenceTwoSets(unionSet, intersectionSet);
+
+	return result;
 }

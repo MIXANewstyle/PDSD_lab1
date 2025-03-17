@@ -9,40 +9,63 @@
 #include <unordered_set>
 
 using namespace std;
-
 struct Node
 {
 	int val;
-	Node *next = nullptr;
+	Node* next = nullptr;
 	Node(int _val) : val(_val), next(nullptr) {}
 };
 
-Node *createEmptySet();
+class MySet {
+public:
+	Node* _head = nullptr;
 
-bool isEmpty(Node *elem);
+	//F1
+	MySet();
 
-bool isInSet(Node *firstElem, int valueOfElem);
+	//F4
+	MySet(int countOfElements, int minValue, int maxValue);
 
-Node *addToBegin(Node *, int);
+	//F8
+	~MySet();
 
-Node *createNewSet(int countOfElements, int minValue, int maxValue);
+	//F2
+	bool IsEmpty();
 
-int getPowerOfSet(Node *firstElem);
+	//F3
+	void AddToBegin(int valueOfElem);
 
-string printSet(Node *firstElem, string separator);
+	//F5
+	string PrintSet(string separator);
 
-Node *deleteSet(Node *firstElem);
+	//F6
+	bool IsInSet(int valueOfElem);
 
-bool isUnderSet(Node* underSet, Node* set);
+	//F7
+	int GetPowerOfSet();
 
-bool isEqualitySets(Node* firstElemA, Node* firstElemB);
+	//F8
+	void DeleteSet();
 
-Node* combiningTwoSets(Node* firstElemA, Node* firstElemB);
+	//F9
+	bool IsUnderSet(MySet underSet);
 
-Node* intersectionTwoSets(Node* firstElemA, Node* firstElemB);
+	//F10
+	bool IsEqualitySets(MySet Set);
 
-Node* differenceTwoSets(Node* firstElemA, Node* firstElemB);
+	//F11
+	MySet CombiningTwoSets(MySet Set);
 
-Node* symmetricalDifferenceTwoSets(Node* firstElemA, Node* firstElemB);
+	//F12
+	MySet IntersectionTwoSets(MySet Set);
 
-int getRandomInt(int minValue, int maxValue);
+	//F13
+	MySet DifferenceTwoSets(MySet Set);
+
+	//F14
+	MySet SymmetricalDifferenceTwoSets(MySet Set);
+
+	//получение случайного числа от minValue до maxValue
+	int GetRandomInt(int minValue, int maxValue);
+};
+

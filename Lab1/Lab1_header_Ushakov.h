@@ -1,9 +1,9 @@
 ﻿#pragma once
 
 // Подключаем необходимые библиотеки для реализации
-#include <string>       // для F7 (вывод в строку)
-#include <sstream>      // для F7 (формирование строки)
-#include <random>       // для F5 (генерация случайных чисел)
+#include <string>       
+#include <sstream>      
+#include <random>       
 
 // Структура для узла односвязного списка
 struct Node {
@@ -11,7 +11,6 @@ struct Node {
     Node* next;     // Указатель на следующий узел
 };
 
-// === Функции из Лабораторной 1 (F1 - F8) ===
 
 // F1. Создание пустого множества
 Node* F1_CreateEmptySet();
@@ -38,7 +37,7 @@ std::string F7_GetSetAsString(Node* head, char separator);
 Node* F8_DeleteSet(Node* head);
 
 
-// === НОВЫЕ ФУНКЦИИ (Лабораторная 2) ===
+//   (Лабораторная 2) 
 
 // F9. Подмножество (A является подмножеством B?)
 // (Использует F2, F3)

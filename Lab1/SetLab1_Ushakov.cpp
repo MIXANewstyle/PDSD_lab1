@@ -1,8 +1,6 @@
 ﻿#include "Lab1_header_Ushakov.h"
 #include <iostream> 
 
-// === Реализация функций F1 - F8 (из прошлой ЛР) ===
-// (здесь должен быть код F1-F8 из предыдущего ответа)
 
 // F1. Создание пустого множества
 Node* F1_CreateEmptySet() {
@@ -108,7 +106,7 @@ Node* F8_DeleteSet(Node* head) {
     return nullptr;
 }
 
-// === НОВАЯ РЕАЛИЗАЦИЯ (Лабораторная 2) ===
+// (Лабораторная 2) 
 
 // F9. Подмножество (A является подмножеством B?)
 bool F9_IsSubset(Node* headA, Node* headB) {

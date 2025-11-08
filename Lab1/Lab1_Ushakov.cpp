@@ -1,10 +1,10 @@
 ﻿#include <iostream>
 #include <string>
-#include <clocale>      
-#include <random>       
-#include <iomanip>      
+#include <clocale>      // для setlocale
+#include <random>       // для генерации размера
+#include <iomanip>      // для boolalpha (вывод true/false)
 
-
+// Подключаем наш заголовочный файл со всеми функциями
 #include "Lab1_header_Ushakov.h" 
 
 // Используем пространства имен
@@ -56,23 +56,24 @@ int main() {
 
     cout << "\n--- Тест F11 (Объединение) ---" << endl;
     Node* setUnion = F11_Union(setA, setB);
-    cout << "  A U B: " << F7_GetSetAsString(setUnion, ',') << endl;
+    cout << "  Объединение (A U B): " << F7_GetSetAsString(setUnion, ',') << endl;
 
     cout << "\n--- Тест F12 (Пересечение) ---" << endl;
     Node* setInter = F12_Intersection(setA, setB);
-    cout << "  A ∩ B: " << F7_GetSetAsString(setInter, ',') << endl;
+    cout << "  Пересечение (A и B): " << F7_GetSetAsString(setInter, ',') << endl;
 
     cout << "\n--- Тест F13 (Разность) ---" << endl;
     // Тест A - B
     Node* setDiffAB = F13_Difference(setA, setB);
-    cout << "  A \\ B: " << F7_GetSetAsString(setDiffAB, ',') << endl;
+    cout << "  Разность (A \\ B): " << F7_GetSetAsString(setDiffAB, ',') << endl;
     // Тест B - A
     Node* setDiffBA = F13_Difference(setB, setA);
-    cout << "  B \\ A: " << F7_GetSetAsString(setDiffBA, ',') << endl;
+    cout << "  Разность (B \\ A): " << F7_GetSetAsString(setDiffBA, ',') << endl;
 
     cout << "\n--- Тест F14 (Симметричная разность) ---" << endl;
     Node* setSymDiff = F14_SymmetricDifference(setA, setB);
-    cout << "  A Δ B: " << F7_GetSetAsString(setSymDiff, ',') << endl;
+    // *** ИЗМЕНЕНИЕ ЗДЕСЬ ***
+    cout << "  Симм. разность (A и B): " << F7_GetSetAsString(setSymDiff, ',') << endl;
 
 
     // 3. Очистка памяти
